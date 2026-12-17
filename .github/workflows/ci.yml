@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on Ubuntu
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.12"]   # 3.9 = RHEL 9 system Python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install pytest
+      - run: python -m pytest -v
+      - run: bash tests/test_scripts.sh
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff
+      - run: ruff check sysmon tests
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh tests/*.sh
+
+  rhel-ubi:
+    name: Red Hat UBI 9
+    runs-on: ubuntu-latest
+    container: registry.access.redhat.com/ubi9/python-311
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install --user pytest
+      - run: python -m pytest -v
+      - run: bash tests/test_scripts.sh

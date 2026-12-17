@@ -1,0 +1,10 @@
+{
+  "interval": 1.0,
+  "thresholds": {
+    "cpu":    {"warn": 80, "crit": 95},
+    "memory": {"warn": 85, "crit": 95},
+    "disk":   {"warn": 85, "crit": 95}
+  },
+  "history": {"z_threshold": 3.0, "min_samples": 12},
+  "logs": {"since": "1 hour ago", "max_lines": 500}
+}
