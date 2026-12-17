@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/Tanvipowar11/sysmon-tool/actions/workflows/ci.yml/badge.svg)
 
+![CI](https://github.com/Tanvipowar11/sysmon-tool/actions/workflows/ci.yml/badge.svg)
+
 A dependency-free (stdlib only) Python tool plus shell automation for watching the health of a Linux host:
 CPU, memory, disk, processes, logs, anomaly detection, reports, and cron scheduling, all covered by CI.
 
