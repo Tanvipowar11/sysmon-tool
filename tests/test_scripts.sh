@@ -15,7 +15,8 @@ grep -q '\*/5 \* \* \* \* .*sysmon-cron.sh check' <<<"$out"
 grep -q 'BEGIN sysmon' <<<"$out"
 pass "cron entries generated"
 
-export SYSMON_STATE_DIR="$(mktemp -d)"
+SYSMON_STATE_DIR="$(mktemp -d)"
+export SYSMON_STATE_DIR
 trap 'rm -rf "$SYSMON_STATE_DIR"' EXIT
 rc=0; scripts/sysmon-cron.sh check || rc=$?
 [[ $rc -le 2 ]]

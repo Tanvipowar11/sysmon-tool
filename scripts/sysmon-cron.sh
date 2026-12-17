@@ -51,8 +51,8 @@ case "$MODE" in
         ;;
     logs)
         sysmon logs >>"$LOG_FILE" 2>&1 || true
-        # Keep the last 14 log bundles.
-        ls -1t "$STATE_DIR"/logs/logs-*.tar.gz 2>/dev/null | tail -n +15 | xargs -r rm -f
+        # Delete log bundles older than 14 days.
+        find "$STATE_DIR/logs" -maxdepth 1 -name "logs-*.tar.gz" -mtime +14 -delete 2>/dev/null || true
         log "log collection finished"
         ;;
     *)
