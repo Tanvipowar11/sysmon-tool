@@ -2,7 +2,6 @@
 
 ![CI](https://github.com/Tanvipowar11/sysmon-tool/actions/workflows/ci.yml/badge.svg)
 
-![CI](https://github.com/Tanvipowar11/sysmon-tool/actions/workflows/ci.yml/badge.svg)
 
 A dependency-free (stdlib only) Python tool plus shell automation for watching the health of a Linux host:
 CPU, memory, disk, processes, logs, anomaly detection, reports, and cron scheduling, all covered by CI.
@@ -12,7 +11,7 @@ Works on RHEL / CentOS Stream / Fedora (Python 3.9+) and other Linux distributio
 ## Quick start
 
 ```bash
-git clone <your-repo> && cd sysmon-tool
+git clone https://github.com/Tanvipowar11/sysmon-tool.git && cd sysmon-tool
 python3 -m sysmon check                 # one-line health summary, exit code 0/1/2
 python3 -m sysmon check --json          # machine-readable
 python3 -m sysmon report --logs         # Markdown report incl. log scan -> ~/.local/state/sysmon/reports/
